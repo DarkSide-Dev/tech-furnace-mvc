@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="header">
+        <p class="brand">Tech Furnace</p>
+        <h1><%= pageTitle %></h1>
+      </section>
+
+      <section class="task-panel" aria-labelledby="new-task-title">
+        <div>
+          <h2 id="new-task-title">New task</h2>
+          <p class="muted">Add one item and let the controller coordinate the flow.</p>
+        </div>
+
+        <% if (error) { %>
+          <p class="error" role="alert"><%= error %></p>
+        <% } %>
+
+        <form class="task-form" action="/tasks" method="POST">
+          <label class="sr-only" for="title">Task title</label>
+          <input id="title" type="text" name="title" placeholder="Write a task title" />
+          <button type="submit">Create</button>
+        </form>
+      </section>
+
+      <section class="task-list" aria-label="Tasks">
+        <% tasks.forEach((task) => { %>
+          <article class="task-item">
+            <div>
+              <h2><%= task.title %></h2>
+              <p class="status <%= task.status %>"><%= task.status %></p>
+            </div>
+
+            <% if (task.status !== "done") { %>
+              <form action="/tasks/<%= task.id %>/complete" method="POST">
+                <button class="secondary" type="submit">Complete</button>
+              </form>
+            <% } %>
+          </article>
+        <% }) %>
+      </section>
+    </main>
+  </body>
+</html>
